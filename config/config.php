@@ -1,0 +1,10 @@
+<?php
+define("BASE_URL","http://NinhTuanVe_php.local/");
+define("DBHOST","localhost");
+define("DBNAME","NinhTuanVe_2125110195");
+define("DBUSER","root");
+define("DBPASSWORD","");
+define("PATH_TO_LIB","lib/");
+define("PATH_TO_IMAGES","/Uploads/products/");
+define("LIMIT",13);
+?>
