@@ -8,9 +8,9 @@
                     <img src="<?php echo PATH_TO_IMAGES . $p['image']; ?>" class="card-img-top" alt="<?php echo $p['product_name']; ?>">
                     <div class="card-body d-flex flex-column">
                         <h3 class="card-title fs-6"><?php echo $p['product_name']; ?></h3>
-                        <p class="card-text small text-muted"><?php echo $p['detail']; ?></p>
+                        <p class="card-text small text-muted"><i class="bi bi-music-note-beamed me-1"></i><?php echo $p['detail']; ?></p>
                         <p class="text-danger fw-bold mt-auto"><?php echo $p['price']; ?>đ</p>
-                        <a href="/products/<?php echo $p['slug']; ?>" class="btn btn-primary btn-sm">Xem chi tiết</a>
+                        <a href="/products/<?php echo $p['slug']; ?>" class="btn btn-primary btn-sm"><i class="bi bi-eye me-1"></i>Xem chi tiết</a>
                     </div>
                 </div>
             </div>

@@ -16,18 +16,18 @@ print_r($product);
                 </div>
 
                 <div class="col-md-6">
-                    <p class="small text-muted mb-1">Mã sản phẩm: <strong><?= $product['product_id'] ?></strong></p>
+                    <p class="small text-muted mb-1"><i class="bi bi-upc-scan me-1"></i>Mã sản phẩm: <strong><?= $product['product_id'] ?></strong></p>
                     <h2 class="display-6 fw-bold"><?= $product['product_name'] ?></h2>
-                    <p class="text-danger fs-3 fw-bold my-3"><?= $product['price'] ?>đ</p>
+                    <p class="text-danger fs-3 fw-bold my-3"><i class="bi bi-tag-fill me-2"></i><?= $product['price'] ?>đ</p>
 
-                    <h3 class="h6 fw-bold">Mô tả sản phẩm</h3>
-                    <p class="small text-muted"><?= $product['detail'] ?></p>
+                    <h3 class="h6 fw-bold"><i class="bi bi-card-text me-1"></i>Mô tả sản phẩm</h3>
+                    <p class="small text-muted"><i class="bi bi-disc me-1"></i><?= $product['detail'] ?></p>
                     <p class="small text-muted"></p>
 
                     <div class="mt-4">
-                        <a href="#" class="btn btn-outline-primary">Thêm vào giỏ</a>
-                        <a href="#" class="btn btn-primary">Mua ngay</a>
-                        <a href="index.html" class="btn btn-outline-secondary">Quay lại</a>
+                        <a href="#" class="btn btn-outline-primary"><i class="bi bi-cart-plus me-1"></i>Thêm vào giỏ</a>
+                        <a href="#" class="btn btn-primary"><i class="bi bi-bag-check me-1"></i>Mua ngay</a>
+                        <a href="index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Quay lại</a>
                     </div>
                 </div>
 

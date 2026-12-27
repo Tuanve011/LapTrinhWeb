@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tiệm Đĩa Nhạc</title>
+    <title>VE MUSIC</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         :root { --ink: #15121f; --paper: #f6f1e8; --rose: #d6245f; --rose-dark: #b01a4c; --amber: #ffc24b; }
         body { background: var(--paper); color: var(--ink); }
@@ -26,7 +27,7 @@
 
     <nav class="navbar navbar-expand-lg navbar-dark site-nav py-3">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="/">Tiệm Đĩa Nhạc</a>
+            <a class="navbar-brand fw-bold" href="/"><i class="bi bi-vinyl-fill me-2"></i>VE MUSIC</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Mở menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
