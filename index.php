@@ -16,6 +16,11 @@ switch($path){
         require 'views/products/show.php';
         break;
     }
+    if(str_starts_with($path,'/admin/')){
+        $slug = basename($path);
+        require 'admin/index.php';
+        break;
+    }
     http_response_code(404);
     require 'views/404.php';
     break;

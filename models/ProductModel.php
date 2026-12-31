@@ -215,20 +215,21 @@ public function countfilter($categorySlug = '', $brandSlug = '', $minPrice = '',
             return null;
         }
     }
-     public function getSlug($slug)
-    {
-        try{
-            $sql = "SELECT* FROM NinhTuanVe_products WHERE slug=?";
-            $stmt = $this->conn->prepare($sql);
-            $stmt->bind_param("s",$slug);
-            $stmt->execute();
-            $result = $stmt->get_result();
-            return $result->fetch_assoc();
-        }catch (mysqli_sql_exeption $e){
-            echo "loi lay thong tin product:".$e->getMessage();
-            return null;
-        }
+ public function getSlug($slug)
+{
+    try {
+        $sql = "SELECT * FROM NinhTuanVe_products WHERE slug = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $slug);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        return $result->fetch_assoc(); // null nếu không tìm thấy
+    } catch (mysqli_sql_exception $e) {
+        echo "Lỗi lấy thông tin sản phẩm: " . $e->getMessage();
+        return null;
     }
+}
 
     public function getByCategory($catId)
     {

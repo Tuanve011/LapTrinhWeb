@@ -19,12 +19,12 @@
     $currentPage = $result['currentPage'];
     $totalPages  = $result['totalPages'];
     require_once 'lib/pagination.php';
+// Giữ đúng tên tham số GET (price, searchKey) khớp với form lọc để không mất điều kiện khi chuyển trang
 $paginationHtml = pagination($currentPage, $totalPages, [
-    'category' => $categorySlug,
-    'brand'    => $brandSlug,
-    'minPrice' => $minPrice,
-    'maxPrice' => $maxPrice,
-    'search'   => $searchKey
+    'category'  => $categorySlug,
+    'brand'     => $brandSlug,
+    'price'     => $price,
+    'searchKey' => $searchKey
 ]);
      require_once 'models/CategoryModel.php';
      $categoryModel = new CategoryModel();
@@ -52,14 +52,12 @@ $paginationHtml = pagination($currentPage, $totalPages, [
                 <?php foreach($products as $p): ?>
                     <div class="col">
                         <div class="card h-100">
-                          <img src="<?php echo PATH_TO_IMAGES . $p['image']; ?>" class="card-img-top" alt="<?php echo ($p['product_name']); ?>">
+                          <img src="<?php echo htmlspecialchars(PATH_TO_IMAGES . $p['image'], ENT_QUOTES, 'UTF-8'); ?>" class="card-img-top" alt="<?php echo htmlspecialchars($p['product_name'], ENT_QUOTES, 'UTF-8'); ?>">
                             <div class="card-body d-flex flex-column">
-                                <h5 class="card-title fs-6"><?php echo ($p['product_name']); ?></h5>
-                                <p class="card-text small text-muted"><?php echo ($p['detail']); ?></p>
-                                <p class="card-text small text-muted"><i class="bi bi-music-note-beamed me-1"></i><?php echo ($p['detail']); ?></p>
-                                <p class="text-danger fw-bold mt-auto"><?php echo ($p['price']); ?>đ</p>
-                                <a href="/products/dia-v-pop-vol-1" class="btn btn-primary btn-sm">Xem chi tiết</a>
-                                <a href="/products/dia-v-pop-vol-1" class="btn btn-primary btn-sm"><i class="bi bi-eye me-1"></i>Xem chi tiết</a>
+                                <h5 class="card-title fs-6"><?php echo htmlspecialchars($p['product_name'], ENT_QUOTES, 'UTF-8'); ?></h5>
+                                <p class="card-text small text-muted"><i class="bi bi-music-note-beamed me-1"></i><?php echo htmlspecialchars($p['detail'], ENT_QUOTES, 'UTF-8'); ?></p>
+                                <p class="text-danger fw-bold mt-auto"><?php echo htmlspecialchars($p['price'], ENT_QUOTES, 'UTF-8'); ?>đ</p>
+                                <a href="/products/<?php echo htmlspecialchars($p['slug'], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-primary btn-sm"><i class="bi bi-eye me-1"></i>Xem chi tiết</a>
                             </div>
                         </div>
                     </div>

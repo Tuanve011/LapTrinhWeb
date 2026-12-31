@@ -9,8 +9,8 @@ $searchKey = $_GET['searchKey'] ?? '';
         <select name="category" class="form-select" aria-label="Thể loại">
             <option value="">Tất cả thể loại</option>
             <?php foreach ($categories as $c): ?>
-                <option value="<?php echo $c['slug']; ?>" <?php if ($c['slug'] == $category) echo 'selected'; ?>>
-                    <?php echo $c['cat_name']; ?>
+                <option value="<?php echo htmlspecialchars($c['slug'], ENT_QUOTES, 'UTF-8'); ?>" <?php if ($c['slug'] == $category) echo 'selected'; ?>>
+                    <?php echo htmlspecialchars($c['cat_name'], ENT_QUOTES, 'UTF-8'); ?>
                 </option>
             <?php endforeach; ?>
         </select>
@@ -20,8 +20,8 @@ $searchKey = $_GET['searchKey'] ?? '';
         <select name="brand" class="form-select" aria-label="Thương hiệu">
             <option value="">Tất cả thương hiệu</option>
             <?php foreach ($brands as $b): ?>
-                <option value="<?php echo $b['slug']; ?>" <?php if ($b['slug'] == $brand) echo 'selected'; ?>>
-                    <?php echo $b['brand_name']; ?>
+                <option value="<?php echo htmlspecialchars($b['slug'], ENT_QUOTES, 'UTF-8'); ?>" <?php if ($b['slug'] == $brand) echo 'selected'; ?>>
+                    <?php echo htmlspecialchars($b['brand_name'], ENT_QUOTES, 'UTF-8'); ?>
                 </option>
             <?php endforeach; ?>
         </select>
@@ -38,7 +38,7 @@ $searchKey = $_GET['searchKey'] ?? '';
 
     <div class="col-md">
         <input type="text" name="searchKey" class="form-control"
-               value="<?php echo htmlspecialchars($searchKey); ?>"
+               value="<?php echo htmlspecialchars($searchKey, ENT_QUOTES, 'UTF-8'); ?>"
                placeholder="Tìm tên đĩa" aria-label="Từ khoá">
     </div>
 
