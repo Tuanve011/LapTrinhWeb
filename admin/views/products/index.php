@@ -1,4 +1,46 @@
-   <!-- Nội dung chính -->
+  <?php require_once 'admin/views/partials/header.php'; 
+  require_once 'lib/pagination.php';
+  require 'models/ProductModel.php';
+    $productModel = new ProductModel();
+
+      $categorySlug = $_GET['category'] ?? '';
+      $brandSlug = $_GET['brand'] ?? '';
+      $price = $_GET['price'] ?? '';
+      $searchKey = trim($_GET['searchKey'] ?? '');
+      $page = $_GET['page'] ?? 1;
+      $status = $_GET['status'] ?? '';
+      
+      $minPrice = $maxPrice = '';
+      if ($price != '') {
+          $priceRange = explode('-', $price);
+          $minPrice = $priceRange[0];
+          $maxPrice = $priceRange[1] ?? '';
+      }
+    $page = $_GET['page'] ?? '';
+    $result = $productModel->adminfilterproducts($categorySlug, $brandSlug, $minPrice, $maxPrice, $searchKey, $page,$status);
+    $products    = $result['products'];
+    $currentPage = $result['currentPage'];
+    $totalPages  = $result['totalPages'];
+// Giữ đúng tên tham số GET (price, searchKey) khớp với form lọc để không mất điều kiện khi chuyển trang
+$paginationHtml = pagination($currentPage, $totalPages, [
+    'category'  => $categorySlug,
+    'brand'     => $brandSlug,
+    'price'     => $price,
+    'searchKey' => $searchKey
+]);
+     require_once 'models/CategoryModel.php';
+     $categoryModel = new CategoryModel();
+     $categories = $categoryModel->getActive();
+     require_once 'models/BrandModel.php';
+     $brandModel = new BrandModel();
+     $brands = $brandModel->getActive();
+  ?>
+  
+
+
+
+  <?php require_once 'admin/views/partials/menu.php'; ?>
+  <!-- Nội dung chính -->
         <!-- ==================== BẮT ĐẦU MAIN (nội dung chính) ==================== -->
     <main class="flex-grow-1 overflow-hidden p-3 p-lg-4">
 <!-- ---------- MAIN: Tổng quan (#index) ---------- -->
@@ -110,49 +152,25 @@
         
 </section>
 <!-- ---------- MAIN: Sản phẩm (#products) ---------- -->
-<section data-page="products" data-title="Sản phẩm - VE MUSIC Admin" hidden>
+<section data-page="products" data-title="Quản lý sản phẩm - VE MUSIC Admin">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-                <h1 class="h3 mb-0">Sản phẩm</h1>
-                <div class="d-flex gap-2"><a class="btn btn-outline-dark" href="#products-trash"><i class="bi bi-trash me-1"></i>Thùng rác</a><a class="btn btn-danger" href="#product-form"><i class="bi bi-plus-lg me-1"></i>Thêm sản phẩm</a></div>
+                <div>
+                    <h1 class="h3 fw-semibold mb-1">Quản lý sản phẩm</h1>
+                    <p class="text-muted small mb-0">Danh sách sản phẩm</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <!-- Link chuyển sang trang Thùng rác sản phẩm (/admin/products/trash) -->
+                    <a class="btn btn-outline-secondary" href="/admin/products/trash"><i class="bi bi-trash me-1"></i>Thùng rác</a>
+                    <!-- Link chuyển sang trang Thêm sản phẩm (/admin/products/add) -->
+                    <a class="btn btn-primary" href="/admin/products/add"><i class="bi bi-plus-lg me-1"></i>Thêm sản phẩm</a>
+                </div>
             </div>
 
-            <form class="row g-2 mb-3" method="get">
-                <div class="col-12 col-md">
-                    <input type="search" class="form-control" name="searchKey" placeholder="Tìm tên sản phẩm..." aria-label="Tìm tên sản phẩm...">
-                </div>
-                <div class="col-6 col-md-auto">
-                    <select class="form-select" name="category" aria-label="Tất cả danh mục">
-                        <option value="">Tất cả danh mục</option>
-                        <option value="1">V-Pop</option>
-                        <option value="2">US-UK</option>
-                        <option value="3">K-Pop</option>
-                        <option value="4">C-Pop</option>
-                        <option value="5">Rap / Hip-hop</option>
-                        <option value="6">R&amp;B / Soul</option>
-                        <option value="7">Ballad</option>
-                        <option value="8">EDM</option>
-                        <option value="9">Indie</option>
-                        <option value="10">Lofi / Chill</option>
-                    </select>
-                </div>
-                <div class="col-6 col-md-auto">
-                    <select class="form-select" name="brand" aria-label="Tất cả thương hiệu">
-                        <option value="">Tất cả thương hiệu</option>
-                        <option value="1">Universal Music Group</option>
-                        <option value="2">Sony Music Entertainment</option>
-                        <option value="3">Warner Music Group</option>
-                        <option value="4">M-TP Entertainment</option>
-                        <option value="5">HYBE</option>
-                        <option value="6">SM Entertainment</option>
-                        <option value="7">YG Entertainment</option>
-                        <option value="8">JYP Entertainment</option>
-                    </select>
-                </div>
-                <div class="col-12 col-md-auto d-grid">
-                    <button type="submit" class="btn btn-danger"><i class="bi bi-funnel me-1"></i>Lọc</button>
-                </div>
-            </form>
-            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card border shadow-sm rounded-3 mb-4">
+                 <div class="card-body p-3">
+                   <?php require "admin/views/partials/filter-product.php"; ?>
+
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle text-nowrap mb-0">
                         <thead class="table-dark">
@@ -161,7 +179,8 @@
                         <tbody>
                             <tr>
                                 <td>1</td>
-                                <td><span class="d-inline-flex p-2 rounded-3 bg-dark text-warning"><i class="bi bi-disc fs-5"></i></span></td>
+                                <!-- Thay đường dẫn src bằng ảnh của bạn -->
+                                <td><img src="<?php echo BASE_URL; ?>/Uploads/products/<?php echo $p['image']; ?>" alt="<?php echo $p['product_name']; ?>" class="img-thumbnail object-fit-cover" style="width: 50px; height: 50px;"></td>
                                 <td>Đĩa V-Pop Vol.1</td>
                                 <td>V-Pop</td>
                                 <td>Warner Music Group</td>
@@ -171,7 +190,7 @@
                             </tr>
                             <tr>
                                 <td>2</td>
-                                <td><span class="d-inline-flex p-2 rounded-3 bg-dark text-warning"><i class="bi bi-disc fs-5"></i></span></td>
+                                <td><img src="/Uploads/products/Đĩa V-Pop Vol.2.png" alt="Đĩa V-Pop Vol.2" class="img-thumbnail object-fit-cover" style="width: 50px; height: 50px;"></td>
                                 <td>Đĩa V-Pop Vol.2</td>
                                 <td>V-Pop</td>
                                 <td>M-TP Entertainment</td>
@@ -181,7 +200,7 @@
                             </tr>
                             <tr>
                                 <td>3</td>
-                                <td><span class="d-inline-flex p-2 rounded-3 bg-dark text-warning"><i class="bi bi-disc fs-5"></i></span></td>
+                                <td><img src="/Uploads/products/Đĩa V-Pop Vol.3.png" alt="Đĩa V-Pop Vol.3" class="img-thumbnail object-fit-cover" style="width: 50px; height: 50px;"></td>
                                 <td>Đĩa V-Pop Vol.3</td>
                                 <td>V-Pop</td>
                                 <td>HYBE</td>
@@ -191,7 +210,7 @@
                             </tr>
                             <tr>
                                 <td>4</td>
-                                <td><span class="d-inline-flex p-2 rounded-3 bg-dark text-warning"><i class="bi bi-disc fs-5"></i></span></td>
+                                <td><img src="/Uploads/products/Đĩa V-Pop Vol.4.png" alt="Đĩa V-Pop Vol.4" class="img-thumbnail object-fit-cover" style="width: 50px; height: 50px;"></td>
                                 <td>Đĩa V-Pop Vol.4</td>
                                 <td>V-Pop</td>
                                 <td>SM Entertainment</td>
@@ -201,7 +220,7 @@
                             </tr>
                             <tr>
                                 <td>5</td>
-                                <td><span class="d-inline-flex p-2 rounded-3 bg-dark text-warning"><i class="bi bi-disc fs-5"></i></span></td>
+                                <td><img src="/Uploads/products/Đĩa V-Pop Vol.5.png" alt="Đĩa V-Pop Vol.5" class="img-thumbnail object-fit-cover" style="width: 50px; height: 50px;"></td>
                                 <td>Đĩa V-Pop Vol.5</td>
                                 <td>V-Pop</td>
                                 <td>YG Entertainment</td>
@@ -213,14 +232,21 @@
                     </table>
                 </div>
             </div>
-            <nav class="mt-4" aria-label="Phân trang">
-                <ul class="pagination justify-content-center flex-wrap">
-                    <li class="page-item disabled"><a class="page-link link-danger" href="#">&laquo;</a></li>
-                    <li class="page-item active"><a class="page-link bg-danger border-danger" href="#">1</a></li>
-                    <li class="page-item"><a class="page-link link-danger" href="#">2</a></li>
-                    <li class="page-item"><a class="page-link link-danger" href="#">&raquo;</a></li>
-                </ul>
-            </nav>
+                     
+                      
+                </div>
+                <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+                    <span class="text-muted small">Tổng cộng: <strong>250</strong> sản phẩm</span>
+                    <nav aria-label="Phân trang">
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">&raquo;</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
         
 </section>
 <!-- ---------- MAIN: Thêm / sửa sản phẩm (#product-form) ---------- -->
@@ -331,7 +357,7 @@
                         <tbody>
                             <tr>
                                 <td>5</td>
-                                <td><span class="d-inline-flex p-2 rounded-3 bg-dark text-warning"><i class="bi bi-disc fs-5"></i></span></td>
+                                <td><img src="/Uploads/products/Đĩa V-Pop Vol.5.png" alt="Đĩa V-Pop Vol.5" class="img-thumbnail object-fit-cover" style="width: 50px; height: 50px;"></td>
                                 <td>Đĩa V-Pop Vol.5</td>
                                 <td>V-Pop</td>
                                 <td>YG Entertainment</td>
@@ -384,59 +410,7 @@
                             <tr>
                                 <td>3</td>
                                 <td>K-Pop</td>
-                                <td>k-pop</td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#category-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#categories-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>C-Pop</td>
-                                <td>c-pop</td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#category-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#categories-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>Rap / Hip-hop</td>
-                                <td>rap-hip-hop</td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#category-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#categories-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>R&amp;B / Soul</td>
-                                <td>rnb-soul</td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#category-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#categories-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td>Ballad</td>
-                                <td>ballad</td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#category-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#categories-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td>8</td>
-                                <td>EDM</td>
-                                <td>edm</td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#category-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#categories-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td>9</td>
-                                <td>Indie</td>
-                                <td>indie</td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#category-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#categories-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td>10</td>
-                                <td>Lofi / Chill</td>
-                                <td>lofi-chill</td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#category-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#categories-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
+                   
                         </tbody>
                     </table>
                 </div>
@@ -1045,14 +1019,9 @@
                     </table>
                 </div>
             </div>
-            <nav class="mt-4" aria-label="Phân trang">
-                <ul class="pagination justify-content-center flex-wrap">
-                    <li class="page-item disabled"><a class="page-link link-danger" href="#">&laquo;</a></li>
-                    <li class="page-item active"><a class="page-link bg-danger border-danger" href="#">1</a></li>
-                    <li class="page-item"><a class="page-link link-danger" href="#">2</a></li>
-                    <li class="page-item"><a class="page-link link-danger" href="#">&raquo;</a></li>
-                </ul>
-            </nav>
+          <?php 
+          echo $paginationHtml;
+          ?>
         
 </section>
 <!-- ---------- MAIN: Đánh giá (#reviews) ---------- -->
@@ -1166,4 +1135,4 @@
         </main>
     <!-- ==================== KẾT THÚC MAIN (nội dung chính) ==================== -->
     </div>
-
+ <?php require_once 'admin/views/partials/footer.php'; ?>

@@ -35,23 +35,29 @@
 
     <!-- Thanh trên cùng -->
     <!-- ==================== BẮT ĐẦU HEADER (thanh trên cùng) ==================== -->
-    <nav class="navbar navbar-dark bg-dark border-bottom border-secondary sticky-top py-3">
-        <div class="container-fluid">
+    <nav class="navbar navbar-dark bg-dark border-bottom border-secondary sticky-top py-2 px-3">
+        <div class="container-fluid px-0">
             <div class="d-flex align-items-center gap-2">
                 <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Mở menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <a class="navbar-brand fw-bold" href="#index"><i class="bi bi-vinyl-fill me-2"></i>VE MUSIC <span class="badge text-bg-warning">Admin</span></a>
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2 mb-0" href="/admin/">
+                    <i class="bi bi-vinyl-fill"></i>
+                    <span>VE MUSIC</span>
+                    <span class="badge text-bg-primary">ADMIN</span>
+                </a>
             </div>
-            <div class="dropdown">
-                <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="bi bi-person-circle me-1"></i><span class="d-none d-sm-inline">Quản trị viên</span>
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li><a class="dropdown-item" href="/"><i class="bi bi-shop me-2"></i>Xem trang bán hàng</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="#login"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
-                </ul>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-white-50 small d-none d-sm-inline-flex align-items-center gap-1">
+                    <i class="bi bi-record-circle text-light"></i>
+                    Xin chào, <strong class="text-white">Admin</strong>
+                </span>
+                <a class="btn btn-outline-light btn-sm" href="/" title="Xem trang bán hàng">
+                    <i class="bi bi-shop me-1"></i><span class="d-none d-md-inline">Trang chủ</span>
+                </a>
+                <a class="btn btn-outline-light btn-sm" href="#login">
+                    <i class="bi bi-box-arrow-right me-1"></i>Đăng xuất
+                </a>
             </div>
         </div>
     </nav>

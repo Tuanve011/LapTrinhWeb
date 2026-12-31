@@ -346,6 +346,157 @@ public function countfilter($categorySlug = '', $brandSlug = '', $minPrice = '',
             return false;
         }
     }
+    public function adminfilterproducts($categorySlug = '', $brandSlug = '', $minPrice = '', $maxPrice = '', $searchKey = '',$page = 1,$status='',$trash=0)
+{
+    try {
+        $sql = "SELECT p.* FROM NinhTuanVe_products p
+                JOIN NinhTuanVe_categories c ON p.cat_id = c.cat_id
+                JOIN NinhTuanVe_brands b ON p.brand_id = b.brand_id
+                WHERE p.trash = ?";
+        $params = [];
+        $params[] = $trash; //mac dinh trash 0
+        $types = 'i';
+
+        // categorySlug nếu có thì nối thêm vào câu lệnh sql
+        if ($categorySlug != '') {
+            $sql .= " AND c.slug = ?";
+            $params[] = $categorySlug;
+            $types .= 's';
+        }
+        // brandSlug nếu có thì nối thêm vào câu lệnh sql
+        if ($brandSlug != '') {
+            $sql .= " AND b.slug = ?";
+            $params[] = $brandSlug;
+            $types .= 's';
+        }
+        // minPrice nếu có thì nối thêm vào câu lệnh sql
+        if ($minPrice != '') {
+            $sql .= " AND p.price >= ?";
+            $params[] = $minPrice;
+            $types .= 'i';
+        }
+        // maxPrice nếu có thì nối thêm vào câu lệnh sql
+        if ($maxPrice != '') {
+            $sql .= " AND p.price <= ?";
+            $params[] = $maxPrice;
+            $types .= 'i';
+        }
+        // searchKey nếu có thì nối thêm vào câu lệnh sql
+        if ($searchKey != '') {
+            $sql .= " AND p.product_name LIKE ?";
+            $params[] = '%' . $searchKey . '%';
+            $types .= 's';
+        }
+          // status nếu có thì nối thêm vào câu lệnh sql
+        if ($status != '') {
+            $sql .= " AND p.status = ?";
+            $params[] = $status;
+            $types .= 'i';
+        }
+        // bổ sung phân trang
+        $page = max(1, (int)$page);
+        // Tính vị trí bắt đầu
+        $offset = ($page - 1) * LIMIT;
+            $sql .= " limit ? offset ?";
+            $params[] = LIMIT;
+            $params[] = $offset;
+            $types .= 'ii';
+
+        $stmt = $this->conn->prepare($sql);
+        if (!empty($params)) {
+            $stmt->bind_param($types, ...$params);
+        }
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $products = $result->fetch_all(MYSQLI_ASSOC);
+        //Tính tổng số trang
+        $totalProducts = $this->countFilter(
+            $categorySlug,
+            $brandSlug,
+            $minPrice,
+            $maxPrice,
+            $searchKey
+        );
+        $totalPages = ceil($totalProducts / LIMIT);
+        return [
+            'products' => $products,
+            'currentPage' => $page,
+            'totalPages' => $totalPages
+        ];
+    } catch (mysqli_sql_exception $e) {
+        echo "loi loc product: " . $e->getMessage();
+        return [];
+    }
 }
+public function admincountFilterProducts($categorySlug = '', $brandSlug = '', $minPrice = '', $maxPrice = '', $searchKey = '',$page = 1,$status='',$trash=0)
+{
+    try {
+        $sql = "SELECT count(*) as total FROM NinhTuanVe_products p
+                JOIN NinhTuanVe_categories c ON p.cat_id = c.cat_id
+                JOIN NinhTuanVe_brands b ON p.brand_id = b.brand_id
+                WHERE p.trash = ?";
+        $params = [];
+        $params[] = $trash; //mac dinh trash 0
+        $types = 'i';
+
+        // categorySlug nếu có thì nối thêm vào câu lệnh sql
+        if ($categorySlug != '') {
+            $sql .= " AND c.slug = ?";
+            $params[] = $categorySlug;
+            $types .= 's';
+        }
+        // brandSlug nếu có thì nối thêm vào câu lệnh sql
+        if ($brandSlug != '') {
+            $sql .= " AND b.slug = ?";
+            $params[] = $brandSlug;
+            $types .= 's';
+        }
+        // minPrice nếu có thì nối thêm vào câu lệnh sql
+        if ($minPrice != '') {
+            $sql .= " AND p.price >= ?";
+            $params[] = $minPrice;
+            $types .= 'i';
+        }
+        // maxPrice nếu có thì nối thêm vào câu lệnh sql
+        if ($maxPrice != '') {
+            $sql .= " AND p.price <= ?";
+            $params[] = $maxPrice;
+            $types .= 'i';
+        }
+        // searchKey nếu có thì nối thêm vào câu lệnh sql
+        if ($searchKey != '') {
+            $sql .= " AND p.product_name LIKE ?";
+            $params[] = '%' . $searchKey . '%';
+            $types .= 's';
+        }
+          // status nếu có thì nối thêm vào câu lệnh sql
+        if ($status != '') {
+            $sql .= " AND p.status = ?";
+            $params[] = $status;
+            $types .= 'i';
+        }
+      
+
+
+        $stmt = $this->conn->prepare($sql);
+        if (!empty($params)) {
+            $stmt->bind_param($types, ...$params);
+        }
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $rows = $result->fetch_assoc();
+        $rows = $result->fetch_assoc();
+        return $rows['total'];
+  
+     
+    } catch (mysqli_sql_exception $e) {
+        echo "loi loc product: " . $e->getMessage();
+        return 0;
+    }
+}
+
+}
+
+
  
     ?>
