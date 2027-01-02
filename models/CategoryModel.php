@@ -151,5 +151,104 @@ class CategoryModel
             return false;
         }
     }
+        public function adminfiltercategory($searchKey = '',$page = 1,$status='',$trash=0)
+{
+    try {
+        $sql = "SELECT * FROM NinhTuanVe_categories 
+                WHERE trash = ?";
+        $params = [];
+        $params[] = $trash; //mac dinh trash 0
+        $types = 'i';
+        // searchKey nếu có thì nối thêm vào câu lệnh sql
+        if ($searchKey != '') {
+            $sql .= " AND cat_name LIKE ?";
+            $params[] = '%' . $searchKey . '%';
+            $types .= 's';
+        }
+          // status nếu có thì nối thêm vào câu lệnh sql
+        if ($status !== '' && $status !== null) {
+            $sql .= " AND status = ?";
+            $params[] = $status;
+            $types .= 'i';
+        }
+        // bổ sung phân trang
+        $page = max(1, (int)$page);
+        // Tính vị trí bắt đầu
+        $offset = ($page - 1) * LIMIT;
+            $sql .= " ORDER BY cat_id DESC limit ? offset ?";
+            $params[] = LIMIT;
+            $params[] = $offset;
+            $types .= 'ii';
+
+        $stmt = $this->conn->prepare($sql);
+        if (!empty($params)) {
+            $stmt->bind_param($types, ...$params);
+        }
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $categories = $result->fetch_all(MYSQLI_ASSOC);
+        //Tính tổng số trang
+        $totalCategories = $this->admincountFilterCategories(
+            $searchKey,
+            '',
+            $status,
+            $trash
+        );
+        $totalPages = ceil($totalCategories / LIMIT);
+        return [
+            'categories' => $categories,
+            'currentPage' => $page,
+            'totalPages' => $totalPages,
+            'totalCategories' => $totalCategories
+        ];
+    } catch (mysqli_sql_exception $e) {
+        echo "loi loc category: " . $e->getMessage();
+        return [
+            'categories' => [],
+            'currentPage' => 1,
+            'totalPages' => 1,
+            'totalCategories' => 0
+        ];
+    }
 }
-?>
+public function admincountFilterCategories($searchKey = '',$page = 1,$status='',$trash=0)
+{
+    try {
+        $sql = "SELECT count(*) as total FROM NinhTuanVe_categories 
+                WHERE trash = ?";
+               
+        $params = [];
+        $params[] = $trash; //mac dinh trash 0
+        $types = 'i';
+
+        // searchKey nếu có thì nối thêm vào câu lệnh sql
+        if ($searchKey != '') {
+            $sql .= " AND cat_name LIKE ?";
+            $params[] = '%' . $searchKey . '%';
+            $types .= 's';
+        }
+          // status nếu có thì nối thêm vào câu lệnh sql
+        if ($status !== '' && $status !== null) {
+            $sql .= " AND status = ?";
+            $params[] = $status;
+            $types .= 'i';
+        }
+      
+
+
+        $stmt = $this->conn->prepare($sql);
+        if (!empty($params)) {
+            $stmt->bind_param($types, ...$params);
+        }
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $rows = $result->fetch_assoc();
+        return $rows['total'] ?? 0;
+  
+     
+    } catch (mysqli_sql_exception $e) {
+        echo "loi dem category: " . $e->getMessage();
+        return 0;
+    }
+}
+}

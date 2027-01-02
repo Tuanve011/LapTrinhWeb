@@ -14,34 +14,32 @@
                     </div>
 
                     <div class="list-group list-group-flush border rounded-3 overflow-hidden mb-4">
-                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="/admin/">
-                            <i class="bi bi-speedometer2"></i>Tổng quan
-                        </a>
-                        <a class="list-group-item list-group-item-action active d-flex align-items-center gap-2" href="/admin/products">
+                      
+                        <a class="list-group-item list-group-item-action active d-flex align-items-center gap-2" href="<?php echo BASE_URL; ?>admin/products">
                             <i class="bi bi-disc"></i>Sản phẩm
                         </a>
-                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="#categories">
+                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="<?php echo BASE_URL; ?>admin/categories">
                             <i class="bi bi-tags"></i>Danh mục
                         </a>
-                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="#brands">
+                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="<?php echo BASE_URL; ?>admin/brands">
                             <i class="bi bi-building"></i>Thương hiệu
                         </a>
-                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="#posts">
+                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="<?php echo BASE_URL; ?>admin/posts">
                             <i class="bi bi-newspaper"></i>Bài viết
                         </a>
-                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="#orders">
+                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="<?php echo BASE_URL; ?>admin/orders">
                             <i class="bi bi-receipt"></i>Đơn hàng
                         </a>
-                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="#users">
+                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="<?php echo BASE_URL; ?>admin/users">
                             <i class="bi bi-people"></i>Người dùng
                         </a>
-                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="#reviews">
+                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="<?php echo BASE_URL; ?>admin/reviews">
                             <i class="bi bi-star"></i>Đánh giá
                         </a>
-                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="#contacts">
+                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="<?php echo BASE_URL; ?>admin/contacts">
                             <i class="bi bi-envelope"></i>Liên hệ
                         </a>
-                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="#settings">
+                        <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="<?php echo BASE_URL; ?>admin/settings">
                             <i class="bi bi-gear"></i>Cài đặt
                         </a>
                     </div>

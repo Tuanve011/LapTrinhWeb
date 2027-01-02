@@ -13,7 +13,6 @@
           $minPrice = $priceRange[0];
           $maxPrice = $priceRange[1] ?? '';
       }
-    $page = $_GET['page'] ?? '';
     $result = $productModel->filter($categorySlug, $brandSlug, $minPrice, $maxPrice, $searchKey, $page);
     $products    = $result['products'];
     $currentPage = $result['currentPage'];

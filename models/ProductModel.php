@@ -102,22 +102,31 @@ public function filter($categorySlug = '', $brandSlug = '', $minPrice = '', $max
         $result = $stmt->get_result();
         $products = $result->fetch_all(MYSQLI_ASSOC);
         //Tính tổng số trang
-        $totalProducts = $this->countFilter(
+        $totalProducts = $this->admincountFilterProducts(
             $categorySlug,
             $brandSlug,
             $minPrice,
             $maxPrice,
-            $searchKey
+            $searchKey,
+            $page,
+            $status,
+            $trash
         );
         $totalPages = ceil($totalProducts / LIMIT);
         return [
             'products' => $products,
             'currentPage' => $page,
-            'totalPages' => $totalPages
+            'totalPages' => $totalPages,
+            'totalProducts' => $totalProducts
         ];
     } catch (mysqli_sql_exception $e) {
         echo "loi loc product: " . $e->getMessage();
-        return [];
+        return [
+            'products' => [],
+            'currentPage' => 1,
+            'totalPages' => 1,
+            'totalProducts' => 0
+        ];
     }
 }
 public function countfilter($categorySlug = '', $brandSlug = '', $minPrice = '', $maxPrice = '', $searchKey = '')
@@ -349,7 +358,7 @@ public function countfilter($categorySlug = '', $brandSlug = '', $minPrice = '',
     public function adminfilterproducts($categorySlug = '', $brandSlug = '', $minPrice = '', $maxPrice = '', $searchKey = '',$page = 1,$status='',$trash=0)
 {
     try {
-        $sql = "SELECT p.* FROM NinhTuanVe_products p
+        $sql = "SELECT p.*, c.cat_name AS category_name, b.brand_name AS brand_name FROM NinhTuanVe_products p
                 JOIN NinhTuanVe_categories c ON p.cat_id = c.cat_id
                 JOIN NinhTuanVe_brands b ON p.brand_id = b.brand_id
                 WHERE p.trash = ?";
@@ -388,7 +397,7 @@ public function countfilter($categorySlug = '', $brandSlug = '', $minPrice = '',
             $types .= 's';
         }
           // status nếu có thì nối thêm vào câu lệnh sql
-        if ($status != '') {
+        if ($status !== '' && $status !== null) {
             $sql .= " AND p.status = ?";
             $params[] = $status;
             $types .= 'i';
@@ -397,7 +406,7 @@ public function countfilter($categorySlug = '', $brandSlug = '', $minPrice = '',
         $page = max(1, (int)$page);
         // Tính vị trí bắt đầu
         $offset = ($page - 1) * LIMIT;
-            $sql .= " limit ? offset ?";
+            $sql .= " ORDER BY p.product_id DESC limit ? offset ?";
             $params[] = LIMIT;
             $params[] = $offset;
             $types .= 'ii';
@@ -410,22 +419,31 @@ public function countfilter($categorySlug = '', $brandSlug = '', $minPrice = '',
         $result = $stmt->get_result();
         $products = $result->fetch_all(MYSQLI_ASSOC);
         //Tính tổng số trang
-        $totalProducts = $this->countFilter(
+        $totalProducts = $this->admincountFilterProducts(
             $categorySlug,
             $brandSlug,
             $minPrice,
             $maxPrice,
-            $searchKey
+            $searchKey,
+            '',
+            $status,
+            $trash
         );
         $totalPages = ceil($totalProducts / LIMIT);
         return [
             'products' => $products,
             'currentPage' => $page,
-            'totalPages' => $totalPages
+            'totalPages' => $totalPages,
+            'totalProducts' => $totalProducts
         ];
     } catch (mysqli_sql_exception $e) {
         echo "loi loc product: " . $e->getMessage();
-        return [];
+        return [
+            'products' => [],
+            'currentPage' => 1,
+            'totalPages' => 1,
+            'totalProducts' => 0
+        ];
     }
 }
 public function admincountFilterProducts($categorySlug = '', $brandSlug = '', $minPrice = '', $maxPrice = '', $searchKey = '',$page = 1,$status='',$trash=0)
@@ -470,7 +488,7 @@ public function admincountFilterProducts($categorySlug = '', $brandSlug = '', $m
             $types .= 's';
         }
           // status nếu có thì nối thêm vào câu lệnh sql
-        if ($status != '') {
+        if ($status !== '' && $status !== null) {
             $sql .= " AND p.status = ?";
             $params[] = $status;
             $types .= 'i';
@@ -485,8 +503,7 @@ public function admincountFilterProducts($categorySlug = '', $brandSlug = '', $m
         $stmt->execute();
         $result = $stmt->get_result();
         $rows = $result->fetch_assoc();
-        $rows = $result->fetch_assoc();
-        return $rows['total'];
+        return $rows['total'] ?? 0;
   
      
     } catch (mysqli_sql_exception $e) {

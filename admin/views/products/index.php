@@ -17,7 +17,7 @@
           $maxPrice = $priceRange[1] ?? '';
       }
     $page = $_GET['page'] ?? '';
-    $result = $productModel->adminfilterproducts($categorySlug, $brandSlug, $minPrice, $maxPrice, $searchKey, $page,$status);
+    $result = $productModel->adminfilterproducts($categorySlug, $brandSlug, $minPrice, $maxPrice, $searchKey, $page,$status,0);
     $products    = $result['products'];
     $currentPage = $result['currentPage'];
     $totalPages  = $result['totalPages'];
@@ -177,57 +177,23 @@ $paginationHtml = pagination($currentPage, $totalPages, [
                             <tr><th scope="col">ID</th><th scope="col">Ảnh</th><th scope="col">Tên sản phẩm</th><th scope="col">Danh mục</th><th scope="col">Thương hiệu</th><th scope="col">Giá</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr>
                         </thead>
                         <tbody>
+                             <?php foreach ($products as $p): ?>
                             <tr>
-                                <td>1</td>
+                                
+                                <td><?php echo $p['product_id']; ?></td>
                                 <!-- Thay đường dẫn src bằng ảnh của bạn -->
                                 <td><img src="<?php echo BASE_URL; ?>/Uploads/products/<?php echo $p['image']; ?>" alt="<?php echo $p['product_name']; ?>" class="img-thumbnail object-fit-cover" style="width: 50px; height: 50px;"></td>
-                                <td>Đĩa V-Pop Vol.1</td>
-                                <td>V-Pop</td>
-                                <td>Warner Music Group</td>
-                                <td><span class="text-danger fw-bold">155.000đ</span></td>
+                                <td><?php echo $p['product_name']; ?></td>
+                                <td><?php echo $p['category_name']; ?></td>
+                                <td><?php echo $p['brand_name']; ?></td>
+                                <td><span class="text-danger fw-bold"><?php echo number_format($p['price'], 0, ',', '.'); ?>đ</span></td>
                                 <td><span class="badge text-bg-success">Hiển thị</span></td>
                                 <td><a class="btn btn-sm btn-outline-dark me-1" href="#product-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#products-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
+                               
                             </tr>
-                            <tr>
-                                <td>2</td>
-                                <td><img src="/Uploads/products/Đĩa V-Pop Vol.2.png" alt="Đĩa V-Pop Vol.2" class="img-thumbnail object-fit-cover" style="width: 50px; height: 50px;"></td>
-                                <td>Đĩa V-Pop Vol.2</td>
-                                <td>V-Pop</td>
-                                <td>M-TP Entertainment</td>
-                                <td><span class="text-danger fw-bold">160.000đ</span></td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#product-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#products-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td><img src="/Uploads/products/Đĩa V-Pop Vol.3.png" alt="Đĩa V-Pop Vol.3" class="img-thumbnail object-fit-cover" style="width: 50px; height: 50px;"></td>
-                                <td>Đĩa V-Pop Vol.3</td>
-                                <td>V-Pop</td>
-                                <td>HYBE</td>
-                                <td><span class="text-danger fw-bold">165.000đ</span></td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#product-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#products-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td><img src="/Uploads/products/Đĩa V-Pop Vol.4.png" alt="Đĩa V-Pop Vol.4" class="img-thumbnail object-fit-cover" style="width: 50px; height: 50px;"></td>
-                                <td>Đĩa V-Pop Vol.4</td>
-                                <td>V-Pop</td>
-                                <td>SM Entertainment</td>
-                                <td><span class="text-danger fw-bold">170.000đ</span></td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#product-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#products-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td><img src="/Uploads/products/Đĩa V-Pop Vol.5.png" alt="Đĩa V-Pop Vol.5" class="img-thumbnail object-fit-cover" style="width: 50px; height: 50px;"></td>
-                                <td>Đĩa V-Pop Vol.5</td>
-                                <td>V-Pop</td>
-                                <td>YG Entertainment</td>
-                                <td><span class="text-danger fw-bold">175.000đ</span></td>
-                                <td><span class="badge text-bg-success">Hiển thị</span></td>
-                                <td><a class="btn btn-sm btn-outline-dark me-1" href="#product-form" aria-label="Sửa"><i class="bi bi-pencil"></i></a><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#products-deleteModal" aria-label="Xóa"><i class="bi bi-trash"></i></button></td>
-                            </tr>
+                              <?php endforeach; ?>
+                                          
+                            
                         </tbody>
                     </table>
                 </div>
@@ -237,14 +203,9 @@ $paginationHtml = pagination($currentPage, $totalPages, [
                 </div>
                 <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
                     <span class="text-muted small">Tổng cộng: <strong>250</strong> sản phẩm</span>
-                    <nav aria-label="Phân trang">
-                        <ul class="pagination pagination-sm mb-0">
-                            <li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>
-                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
-                            <li class="page-item"><a class="page-link" href="#">2</a></li>
-                            <li class="page-item"><a class="page-link" href="#">&raquo;</a></li>
-                        </ul>
-                    </nav>
+                         <?php 
+                            echo $paginationHtml;
+                            ?>
                 </div>
             </div>
         
@@ -1019,9 +980,7 @@ $paginationHtml = pagination($currentPage, $totalPages, [
                     </table>
                 </div>
             </div>
-          <?php 
-          echo $paginationHtml;
-          ?>
+         
         
 </section>
 <!-- ---------- MAIN: Đánh giá (#reviews) ---------- -->
